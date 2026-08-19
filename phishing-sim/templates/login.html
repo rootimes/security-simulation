@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登入您的帳戶</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="card">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <span class="sq red"></span><span class="sq green"></span>
+          <span class="sq blue"></span><span class="sq yellow"></span>
+        </span>
+        <span class="wordmark">Microsoft</span>
+      </div>
+
+      <form id="step-email" method="post" action="{{ url_for('submit') }}" autocomplete="off">
+        <h1>登入</h1>
+        <label for="email" class="sr-only">電子郵件或電話</label>
+        <input id="email" name="email" type="text" placeholder="電子郵件或電話" required autofocus>
+        <a href="#" class="access-link">無法存取您的帳戶嗎?</a>
+        <div class="actions two">
+          <button type="button" class="btn-secondary">返回</button>
+          <button type="submit" class="btn-primary">下一步</button>
+        </div>
+      </form>
+
+      <form id="step-password" method="post" action="{{ url_for('submit') }}" autocomplete="off" hidden>
+        <a href="#" id="back-link" class="back">&larr; <span id="email-display"></span></a>
+        <h1>輸入密碼</h1>
+        <input type="hidden" name="email" id="email-hidden">
+        <label for="password" class="sr-only">密碼</label>
+        <input id="password" name="password" type="password" placeholder="密碼" required>
+        <a href="#" class="access-link">忘記密碼</a>
+        <div class="actions">
+          <button type="submit" class="btn-primary">登入</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="signin-options">
+      <svg class="key-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="10" cy="10" r="6"></circle>
+        <path d="M14.3 14.3 27 27m-5-5 3-3m-7 0 3-3"></path>
+      </svg>
+      <span>登入選項</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="#">使用規定</a>
+    <a href="#">隱私權與 Cookie</a>
+    <span>&#8226;&#8226;&#8226;</span>
+  </div>
+
+  <script>
+    const stepEmail = document.getElementById('step-email');
+    const stepPassword = document.getElementById('step-password');
+    const emailInput = document.getElementById('email');
+
+    stepEmail.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = emailInput.value.trim();
+      if (!value) return;
+      document.getElementById('email-display').textContent = value;
+      document.getElementById('email-hidden').value = value;
+      stepEmail.hidden = true;
+      stepPassword.hidden = false;
+      document.querySelector('.page-wrap').classList.add('password-active');
+      document.getElementById('password').focus();
+    });
+
+    document.getElementById('back-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      stepPassword.hidden = true;
+      stepEmail.hidden = false;
+      document.querySelector('.page-wrap').classList.remove('password-active');
+      emailInput.focus();
+    });
+  </script>
+</body>
+</html>
